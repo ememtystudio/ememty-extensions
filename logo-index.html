@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ememty Studio</title>
+<style>
+  /* Ememty Studio panel v2.7 — glass cards, clay buttons.
+     Hand-tuned, not a template: charcoal workbench, lime only where
+     the hand should go, corners deliberately uneven. */
+  * { box-sizing: border-box; }
+  html { scrollbar-color:#3a3a3a #141414; }
+  body { margin:0; padding:14px 12px 16px; color:#f2f0e9;
+         font-family:"Segoe UI", Arial, sans-serif; font-size:12px;
+         background:
+           radial-gradient(420px 220px at -60px -40px, rgba(204,253,14,.13), rgba(204,253,14,0) 62%),
+           radial-gradient(300px 260px at 115% 18%, rgba(255,255,255,.055), rgba(255,255,255,0) 60%),
+           linear-gradient(165deg,#1b1b1a 0%,#131313 46%,#171716 100%);
+         background-attachment:fixed; }
+  .masthead { position:relative; padding:2px 2px 10px 4px; }
+  .masthead svg { display:block; margin:0 0 7px 1px; }
+  .brand-name { display:block; height:26px; width:auto; max-width:100%; }
+  h1 { font-size:17px; margin:0; letter-spacing:1.6px; font-weight:800; }
+  h1 span { color:#CCFD0E; letter-spacing:.4px; }
+  .sub { color:#a9a79e; margin:5px 18px 12px 4px; font-size:11px; line-height:1.5; }
+  .sub #versionLabel { color:#111; background:#CCFD0E; border-radius:99px;
+    padding:1px 7px 2px; font-weight:700; font-size:10px; letter-spacing:.4px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.75), inset 0 -2px 3px rgba(0,0,0,.18), 0 3px 8px rgba(0,0,0,.35); }
+  fieldset { position:relative; border:1px solid rgba(255,255,255,.10);
+    border-radius:20px 20px 20px 7px; margin:0 0 12px; padding:13px 11px 10px;
+    background:linear-gradient(150deg, rgba(255,255,255,.075), rgba(255,255,255,.028) 55%, rgba(255,255,255,.045));
+    -webkit-backdrop-filter:blur(14px) saturate(1.15); backdrop-filter:blur(14px) saturate(1.15);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.13), inset 0 -1px 0 rgba(0,0,0,.35), 0 10px 24px rgba(0,0,0,.32); }
+  fieldset:nth-of-type(even) { border-radius:20px 7px 20px 20px; margin-left:5px; }
+  fieldset:nth-of-type(3n) { margin-right:5px; margin-left:0; }
+  legend { padding:3px 10px 4px; color:#e9e7de; font-weight:700; font-size:10.5px;
+           text-transform:uppercase; letter-spacing:1.1px; border-radius:99px;
+           background:rgba(20,20,20,.55); border:1px solid rgba(255,255,255,.12);
+           box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 4px 10px rgba(0,0,0,.30); }
+  legend::before { content:""; display:inline-block; width:6px; height:6px;
+    border-radius:2px; background:#CCFD0E; margin-right:7px; vertical-align:1px;
+    transform:rotate(45deg); box-shadow:0 0 7px rgba(204,253,14,.55); }
+  .row { display:flex; gap:7px; margin:6px 0; }
+  .row label { flex:1; display:flex; align-items:center; gap:6px; color:#c9c7bd; font-size:11px; }
+  button { flex:1; padding:9px 5px; border-radius:15px 15px 15px 6px;
+           border:1px solid rgba(255,255,255,.09);
+           background:linear-gradient(155deg,#333331,#232322 60%,#2a2a29);
+           color:#f4f2ea; cursor:pointer; font-weight:650; font-size:12px;
+           box-shadow:inset 0 2px 2px rgba(255,255,255,.16), inset 0 -4px 6px rgba(0,0,0,.42), inset 3px 0 5px rgba(255,255,255,.04), 0 6px 13px rgba(0,0,0,.34);
+           transition:transform .08s ease, box-shadow .12s ease, border-color .12s ease; }
+  button:hover { border-color:rgba(204,253,14,.55); transform:translateY(-1px); }
+  button:active { transform:translateY(1px);
+    box-shadow:inset 0 3px 7px rgba(0,0,0,.5), inset 0 -1px 1px rgba(255,255,255,.10), 0 2px 5px rgba(0,0,0,.3); }
+  button:focus-visible { outline:2px solid #CCFD0E; outline-offset:2px; }
+  button.primary { background:linear-gradient(155deg,#e4ff63,#CCFD0E 55%,#b7e20a);
+    color:#151605; border-color:rgba(255,255,255,.35);
+    box-shadow:inset 0 2px 2px rgba(255,255,255,.85), inset 0 -5px 7px rgba(84,110,0,.35), 0 7px 16px rgba(150,190,0,.22); }
+  input[type=text], input[type=number], select {
+    background:rgba(12,12,12,.55); color:#f4f2ea; border:1px solid rgba(255,255,255,.10);
+    border-radius:11px 11px 11px 4px; padding:7px 9px; font-size:12px; width:100%;
+    box-shadow:inset 0 3px 7px rgba(0,0,0,.55), inset 0 -1px 0 rgba(255,255,255,.07); }
+  input[type=text]:focus, input[type=number]:focus, select:focus {
+    outline:none; border-color:rgba(204,253,14,.65);
+    box-shadow:inset 0 3px 7px rgba(0,0,0,.55), 0 0 0 3px rgba(204,253,14,.14); }
+  select option { background:#1e1e1e; color:#f4f2ea; }
+  input[type=color] { width:44px; height:30px; border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.06); padding:3px; border-radius:11px 11px 11px 4px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 4px 9px rgba(0,0,0,.3); cursor:pointer; }
+  input[type=checkbox] { accent-color:#CCFD0E; width:15px; height:15px; }
+  .hint { color:#94928a; font-size:11px; line-height:1.5; margin-top:6px; padding:0 2px; }
+  #status { white-space:pre-wrap; border:1px solid rgba(204,253,14,.22);
+    border-radius:7px 18px 18px 18px; padding:11px 12px; min-height:56px;
+    color:#e8e6dc; line-height:1.5; margin-top:2px;
+    background:linear-gradient(150deg, rgba(204,253,14,.07), rgba(255,255,255,.03));
+    -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12), inset 0 -8px 14px rgba(0,0,0,.28), 0 10px 22px rgba(0,0,0,.3); }
+  #status.error { border-color:rgba(255,110,110,.55); color:#ffc4c4;
+    background:linear-gradient(150deg, rgba(255,90,90,.10), rgba(255,255,255,.02)); }
+  .fonttabs button.tab { background:linear-gradient(155deg,#282826,#1d1d1c); color:#b9b7ad; }
+  .fonttabs button.tab.active { background:linear-gradient(155deg,#e4ff63,#CCFD0E 55%,#b7e20a); color:#151605; }
+  #fontList { max-height:230px; overflow-y:auto; border:1px solid rgba(255,255,255,.10);
+    border-radius:16px 16px 16px 6px; background:rgba(10,10,10,.5); margin:6px 0;
+    box-shadow:inset 0 4px 10px rgba(0,0,0,.5), inset 0 -1px 0 rgba(255,255,255,.06); }
+  .fontrow { display:flex; align-items:center; gap:6px; padding:7px 9px;
+    border-bottom:1px solid rgba(255,255,255,.055); cursor:pointer; }
+  .fontrow:hover { background:rgba(255,255,255,.055); }
+  .fontrow.selected { background:linear-gradient(120deg,#d9fb3a,#CCFD0E); color:#151605; }
+  .fontrow.selected .fontsub { color:#3c440f; }
+  .fontmain { flex:1; min-width:0; }
+  .fonttitle { font-weight:650; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .fontsub { color:#8f8d84; font-size:10px; margin-top:1px; }
+  .fontstar { flex:0 0 auto; width:32px; padding:3px 0; font-size:14px;
+    background:transparent; border-color:transparent; color:#7c7a72; box-shadow:none; }
+  .fontstar:hover { transform:none; border-color:transparent; }
+  .fontstar.on { color:#CCFD0E; }
+  .fontrow.selected .fontstar { color:#151605; }
+
+  .group-head { margin:18px 2px 9px; padding:0 2px; }
+  .group-head:first-of-type { margin-top:4px; }
+  .group-head h2 { margin:0; font-size:12px; letter-spacing:1.6px; text-transform:uppercase; color:#CCFD0E; font-weight:800; }
+  .group-head p { margin:3px 0 0; color:#a9a79e; font-size:11px; line-height:1.45; }
+  .tool-desc { margin:1px 2px 8px; color:#c9c7bd; font-size:11px; line-height:1.45; }
+  .fontempty { color:#94928a; padding:11px; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="masthead"><img class="brand-name" src="brand-name.png" alt="Ememty Studio"></div>
+<div class="sub"><span id="versionLabel"></span> · Tool gula group e sajano: construction, balance, test, board/export. Logo select koro first. Live text thakle Type &gt; Create Outlines.</div>
+
+<div class="group-head"><h2>01 · Grid & Construction</h2><p>Logo banano ar construction dekhanor tool.</p></div>
+
+<fieldset><legend>Construction</legend>
+  <p class="tool-desc">Logo er grid, geometric ar keyline construction sheet banay.</p>
+  <div class="row">
+    <button id="btnGrid">Grid</button>
+    <button id="btnGeometric" class="primary">Geometric</button>
+    <button id="btnKeyline">Keyline</button>
+  </div>
+  <div class="row"><label>Brand name
+    <input type="text" id="brandName" placeholder="e.g. THE TUTOR"></label></div>
+  <div class="hint">Grid = hatched logo, square marker, dashed circle.
+    Geometric = grey sheet, alignment line, corner text.
+    Keyline = blue x-unit bar, hatched corner.</div>
+</fieldset>
+
+<fieldset><legend>Grid Maker</legend>
+  <p class="tool-desc">Logo ba artboard er jonno style onujayi grid banay.</p>
+  <div class="row"><label>Style
+    <select id="gridStyle">
+      <option value="square">Square</option>
+      <option value="dotted">Dotted</option>
+      <option value="graph">Graph</option>
+      <option value="diagonal30">Diagonal 30</option>
+      <option value="diagonal45">Diagonal 45</option>
+      <option value="diagonal60">Diagonal 60</option>
+      <option value="circleCross">Circle + Cross</option>
+      <option value="golden">Golden Ratio</option>
+      <option value="editorial">Editorial Asymmetric</option>
+      <option value="isometric">Isometric</option>
+      <option value="hex">Hex Lattice</option>
+      <option value="radial">Radial Sunburst</option>
+    </select></label></div>
+  <div class="row">
+    <label>Count <input type="number" id="gridCount" value="8" min="1" max="100"></label>
+    <label>Gap pt <input type="number" id="gridGap" value="0" min="0" max="200"></label>
+    <label>Colour <input type="color" id="gridColour" value="#9a9a9a"></label>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="gridSubline"> Subline</label>
+    <label><input type="checkbox" id="gridFit" checked> Fit to artboard</label>
+  </div>
+  <div class="row"><label>Output
+    <select id="gridOutput"><option value="builder">Builder (editable)</option>
+    <option value="guide">Guide</option></select></label></div>
+  <div class="row"><button id="btnGridMaker">Make Grid</button></div>
+  <div class="hint">Count = column (square/graph/dotted/editorial), diagonal/isometric/hex spacing, circle/radial ring, golden division o count diye hobe. Gap shudhu Square/Graph e kaj kore
+    (gutter). Golden/Editorial/Isometric/Hex/Radial holo LOGO grid: logo select
+    kore Make Grid dile logo er size onujayi charpashe bosbe (Fit auto off). Builder = editable path, export er age layer
+    hide/delete korte hobe. Guide = print/export hobe na, colour Illustrator
+    guide preference theke asbe. Dotted beshi count dile 2500 element cap e
+    theme jabe, Illustrator slow hobe na.</div>
+</fieldset>
+
+<fieldset><legend>Studio Looks</legend>
+  <p class="tool-desc">Logo presentation sheet er look change kore.</p>
+  <div class="row">
+    <button data-look="swiss">Swiss Minimal</button>
+    <button data-look="blueprint">Blueprint</button>
+  </div>
+  <div class="row">
+    <button data-look="dark">Dark Studio</button>
+    <button data-look="pencil">Pencil Sheet</button>
+  </div>
+  <div class="hint">Logo select koro, brand name Construction er brand name box theke asbe
+    (khali thakle top-right brand text ashbe na). Sheet logo er charpashe
+    card hobe, pura artboard cover korbe na. Arekta look click korle ager
+    sheet hide hobe, delete hobe na. Blueprint / Dark e corner text auto
+    light hobe.</div>
+</fieldset>
+
+<div class="group-head"><h2>02 · Balance & Type</h2><p>Icon, text, spacing ar font thik korar tool.</p></div>
+
+<fieldset><legend>Lockup Balance</legend>
+  <p class="tool-desc">Icon ar text er size ar gap balance kore.</p>
+  <div class="row"><label>Ratio
+    <select id="ratio"><option value="optical">Optical</option>
+    <option value="golden">Golden 1.618</option></select></label></div>
+  <div class="row">
+    <button id="btnHBalance">H Balance</button>
+    <button id="btnVBalance">V Balance</button>
+  </div>
+  <div class="row">
+    <button id="btnTextMinus">Text -</button>
+    <button id="btnTextPlus">Text +</button>
+    <button id="btnGapMinus">Gap -</button>
+    <button id="btnGapPlus">Gap +</button>
+  </div>
+  <div class="hint">Icon + typography ekshathe select koro. Eta selected artwork tai edit korbe, kichu delete korbe na.</div>
+</fieldset>
+
+<fieldset><legend>Auto Kern</legend>
+  <p class="tool-desc">Outlined wordmark er letter gap optical soman kore.</p>
+  <div class="row"><button id="btnAutoKern" class="primary">Auto Kern</button></div>
+  <div class="row">
+    <button id="btnKernMinus">Kern -</button>
+    <button id="btnKernPlus">Kern +</button>
+  </div>
+  <div class="hint">Outlined wordmark select koro, prottek letter alada object
+    (live text thakle Type &gt; Create Outlines, tarpor ungroup). Optical area
+    diye gap soman korbe, shudhu bounding box na. Prothom letter jaygay thakbe,
+    baki gula olpo move korbe, selected artwork tai edit hobe (Ctrl+Z undo).
+    Counter/accent (o er majher faka, r er flag, i er dot) letter er shathe
+    jabe. Ekbare ekta word, icon shoho select koro na.</div>
+</fieldset>
+
+<fieldset><legend>Corner Sync</legend>
+  <p class="tool-desc">Icon er corner radius typography te match kore.</p>
+  <div class="row"><button id="btnCornerSync" class="primary">Corner Sync</button></div>
+  <div class="row">
+    <button id="btnRoundMinus">Roundness -</button>
+    <button id="btnRoundPlus">Roundness +</button>
+  </div>
+  <div class="hint">Icon + typography select koro (2 ta object/group hole
+    left/top ta icon). Icon er rounded corner radius detect kore
+    typography er sharp corner gula round korbe. Original jaygay thakbe,
+    niche notun copy layer hobe. Roundness: <span id="roundnessVal">100%</span>
+    (+/- dile original theke abar copy hobe, ager copy hide hobe).
+    Pura wordmark select korle nijer rounded corner theke radius nibe.
+    Curve er pasher corner, triangle/accent, live text round hobe na,
+    status box e karon bolbe. Eta live corner na, copy er anchor rebuild
+    hobe.</div>
+</fieldset>
+
+<fieldset><legend>Font Sync + Match</legend>
+  <p class="tool-desc">Icon er weight onujayi live text er font/weight match kore.</p>
+  <div class="row">
+    <button id="btnFontMeasure">Measure Icon</button>
+    <button id="btnFontSync" class="primary">Sync</button>
+    <button id="btnFontList">Fonts</button>
+  </div>
+  <div class="row">
+    <button id="btnWeightMinus">Weight -</button>
+    <button id="btnWeightPlus">Weight +</button>
+    <button id="btnFontReset">Reset</button>
+  </div>
+  <div class="row fonttabs">
+    <button id="tabMatch" class="tab active">Match</button>
+    <button id="tabAll" class="tab">All fonts</button>
+    <button id="tabFav" class="tab">Favourite</button>
+  </div>
+  <div class="row"><input type="text" id="fontSearch"
+    placeholder="Search font family / style..."></div>
+  <div id="fontList"><div class="fontempty">Measure Icon click koro,
+    ba Fonts click kore installed font list load koro.</div></div>
+  <div class="row"><button id="btnFontApply" class="primary">
+    Apply selected font</button></div>
+  <div class="hint">Icon shapes + live text ekshathe select koro.
+    Measure = icon er stem (stroke mota) scanline diye mepe target
+    weight bolbe, Match list e kachakachi weight er font age ashbe.
+    Sync = text er nijer family rekhe shudhu weight style change
+    korbe (family te oi weight na thakle nearest ta). List theke font
+    click kore Apply dile family o change hobe, star dile Favourite
+    e thakbe. Weight +/- same family er vitore halka/bhari korbe.
+    Reset original font e firiye dibe (same Illustrator session e).
+    Sabdhan: eta weight + rounded/geometric hint match kore, ashol
+    typeface design identify korte pare na. Outlined text er font
+    change hobe na, live text lagbe. Pura wordmark select korle
+    median letter height diye hisab hobe, icon ekla select korle
+    sobcheye thik read paba.</div>
+</fieldset>
+
+<div class="group-head"><h2>03 · Test & Preview</h2><p>Logo bivinno size ar style e check korar tool.</p></div>
+
+<fieldset><legend>App Icon</legend>
+  <p class="tool-desc">Icon diye circle ba square app icon copy banay.</p>
+  <div class="row">
+    <label>BG <input type="color" id="bgColour" value="#111111"></label>
+    <label>Icon <input type="color" id="iconColour" value="#ccfd0e"></label>
+    <label><input type="checkbox" id="useIconColour" checked> recolour</label>
+  </div>
+  <div class="row"><label>Padding %
+    <input type="number" id="iconPadding" value="16" min="0" max="40"></label></div>
+  <div class="row">
+    <button id="btnAppCircle">Circle</button>
+    <button id="btnAppSquare">Square</button>
+  </div>
+  <div class="hint">Notun copy banabe, original jaygay thakbe. Padding % = frame er
+    prottek side e faka jayga. Shudhu icon mark select koro, pura wordmark
+    select korle icon chhoto dekhabe. Recolour on thakle gradient flat hobe,
+    white counter BG colour hobe.</div>
+</fieldset>
+
+<fieldset><legend>Scale Test</legend>
+  <p class="tool-desc">Logo chhoto theke boro size e kemon dekha jay test kore.</p>
+  <div class="row"><button id="btnScale">Scale Test 200 to 16 pt wide</button></div>
+  <div class="hint">Copy gula WIDTH onujayi (200/128/64/32/16 pt wide), niche
+    ek baseline e bosbe, label e width + height duitai thakbe. Wordmark
+    16 pt wide mane height onek kom hote pare, chhoto size er jonno icon
+    mark alada select kore test koro. Original jaygay thakbe, abar click
+    korle notun row niche bosbe.</div>
+</fieldset>
+
+<fieldset><legend>Pencil Sketch</legend>
+  <p class="tool-desc">Logo er hand-sketch pencil copy banay.</p>
+  <div class="row"><label>Colour
+    <select id="pencilColour">
+      <option value="graphite">Graphite</option>
+      <option value="green">Green pencil</option>
+      <option value="red">Red pencil</option>
+      <option value="custom">Custom hex</option>
+    </select></label>
+    <label>Custom <input type="color" id="pencilCustom" value="#177245"></label>
+  </div>
+  <div class="row"><button id="btnPencil" class="primary">Pencil Sketch</button></div>
+  <div class="row">
+    <button id="btnIntensityMinus">Intensity -</button>
+    <button id="btnIntensityPlus">Intensity +</button>
+  </div>
+  <div class="hint">Logo (icon ba pura wordmark) select koro. Original er
+    niche paper card e hand-sketch copy hobe: jitter outline, vitore hatch
+    shading, o er counter faka thakbe. Original change hobe na. Intensity:
+    <span id="intensityVal">100%</span> (+/- dile original theke abar sketch
+    hobe, ager copy hide hobe). Gradient fill flat pencil tone hobe, hatch
+    diye shading ashbe. Custom colour chaile Colour = Custom hex diye
+    pasher colour box theke pick koro. Sketch ta editable vector stroke,
+    raster filter na. Paper card na chaile group er vitore "Paper card"
+    path delete kore dio.</div>
+</fieldset>
+
+<div class="group-head"><h2>04 · Board & Export</h2><p>Presentation board banano ar file export korar tool.</p></div>
+
+<fieldset><legend>Bento Grid</legend>
+  <p class="tool-desc">Ek artboard e full brand bento board banay.</p>
+  <div class="row"><label>Preset
+    <select id="bentoPreset">
+      <option value="agency">Agency Editorial</option>
+      <option value="behance">Behance</option>
+      <option value="swiss">Swiss</option>
+      <option value="minimal">Minimal</option>
+    </select></label>
+    <label>Ratio
+    <select id="bentoRatio">
+      <option value="4:5">4:5</option>
+      <option value="1:1">1:1</option>
+      <option value="16:9">16:9</option>
+    </select></label>
+    <label>Mode
+    <select id="bentoMode">
+      <option value="dark">Dark</option>
+      <option value="light">Light</option>
+    </select></label>
+  </div>
+  <div class="row"><label>Brand name
+    <input type="text" id="bentoBrand" placeholder="e.g. THE TUTOR"></label></div>
+  <div class="row">
+    <label>Primary <input type="color" id="bentoPrimary" value="#006a4e"></label>
+    <label>Secondary <input type="color" id="bentoSecondary" value="#f42a41"></label>
+    <label>BG <input type="color" id="bentoBg" value="#111111"></label>
+  </div>
+  <div class="row"><button id="btnBento" class="primary">Build Bento Board</button></div>
+  <div class="hint">Logo select koro (icon + typography, ba pura wordmark;
+    live text thakle Type &gt; Create Outlines). Notun artboard e 11 ta block
+    hobe: header, primary, inverted, monogram, app icon, clearspace,
+    typography, colour palette (hex shoho), construction, scale, pattern.
+    Shob block ei ashol logo copy, AI diye redraw na, tai form distort hobe
+    na. Preset gula alada alada composition, shudhu colour change na.
+    Mode change korle BG colour auto dark/light default hobe, chaile BG
+    box theke nijer colour pick korte paro. Brand name khali thakle
+    Construction er brand name box theke nibe. Prottek block alada named group, move /
+    resize / delete korte parba. Abar click korle notun artboard e arekta
+    board hobe, ager ta thakbe. Text Arial placeholder, brand font diye
+    change kore nio. Original logo change hobe na.</div>
+</fieldset>
+
+<fieldset><legend>Mockup Board (1 Page)</legend>
+  <p class="tool-desc">Shob mockup ek page er grid e sajay.</p>
+  <div class="row"><label>Layout
+    <select id="mockCols">
+      <option value="0">Auto</option><option value="2">2 column</option>
+      <option value="3">3 column</option><option value="4">4 column</option>
+    </select></label>
+    <label>Page
+    <select id="mockRatio">
+      <option value="4:5">4:5 Portrait</option><option value="1:1">1:1 Square</option>
+      <option value="16:9">16:9 Wide</option><option value="a4">A4 Landscape</option>
+    </select></label>
+    <label>BG <input type="color" id="mockBg" value="#111111"></label>
+  </div>
+  <div class="row"><label>Title
+    <input type="text" id="mockTitle" placeholder="e.g. MOCKUPS"></label></div>
+  <div class="row"><button id="btnMockupBoard" class="primary">Make 1-Page Mockup Board</button></div>
+  <div class="hint">Shob mockup select koro (placed image / group, prottekta
+    alada object), tarpor click. Notun artboard e ek page e shob mockup
+    grid e bosbe, number label shoho. Copy hobe, original jaygay thakbe,
+    kono mockup crop/distort hobe na (fit kore centre e bosbe).</div>
+</fieldset>
+
+<fieldset><legend>Logo Export Pack</legend>
+  <p class="tool-desc">Logo variation gula format ar colour folder e export kore.</p>
+  <div class="row"><label>Brand <input type="text" id="expBrand" placeholder="e.g. Khamarvest"></label></div>
+  <div class="row">
+    <label><input type="checkbox" id="expPng" checked> PNG</label>
+    <label><input type="checkbox" id="expSvg" checked> SVG</label>
+    <label><input type="checkbox" id="expPdf" checked> PDF</label>
+    <label><input type="checkbox" id="expEps"> EPS</label>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="expOriginal" checked> Original colour</label>
+    <label><input type="checkbox" id="expBlack" checked> Black</label>
+    <label><input type="checkbox" id="expWhite" checked> White</label>
+  </div>
+  <div class="row"><button id="btnExportPack" class="primary">Export Logo Pack</button></div>
+  <div class="hint">Logo variation gula select koro (prottekta alada group/object, max 10), tarpor click. Folder choose korte bolbe. Format ar colour onujayi alada folder e shob file export hobe, naam shoho. Original logo change hobe na.</div>
+</fieldset>
+
+<fieldset><legend>Update</legend>
+  <p class="tool-desc">Notun version ase kina check kore.</p>
+  <div class="row"><button id="btnCheckUpdate">Check for update</button></div>
+  <div class="hint" id="updateHint">Update check ekhono on na. Notun version ashle zip download kore installer abar chalalei update hobe, settings thakbe.</div>
+</fieldset>
+
+<div id="status">Ready. Logo select kore ekta button click koro.</div>
+
+<script>
+/* ============================================================
+   Ememty Studio panel — modular structure
+   1. CONFIG (version + update)  2. Helpers/status
+   3. Tool wiring per section    4. Update check (placeholder)
+   Host logic lives in host.jsx (EmemtyStudio.*), panel only
+   collects options and shows status. Add new tools as a new
+   fieldset + wiring block + host function; bump EMEMTY_VERSION
+   and CHANGELOG.txt together on every release.
+   ============================================================ */
+(function () {
+  /* ---- 1. CONFIG ---- */
+  var EMEMTY_VERSION = "2.7.10";
+  var EMEMTY_UPDATE_URL = "https://ememty-active-users.arafathussen637.workers.dev/version";
+
+  function $(id) { return document.getElementById(id); }
+  function setStatus(text, isError) {
+    var el = $("status");
+    el.textContent = text;
+    el.className = isError ? "error" : "";
+  }
+  function call(script) {
+    setStatus("Working...", false);
+    if (window.__adobe_cep__ && window.__adobe_cep__.evalScript) {
+      window.__adobe_cep__.evalScript(script, function (result) {
+        try {
+          var r = JSON.parse(result);
+          if (r.ok) setStatus(r.message || "Done.", false);
+          else setStatus(r.error || "Something went wrong.", true);
+        } catch (e) {
+          setStatus(result || "Done.", false);
+        }
+      });
+    } else {
+      setStatus("Open this panel inside Illustrator: Window > Extensions > Ememty Studio.", true);
+    }
+  }
+  function q(s) { return JSON.stringify(String(s)); }
+
+  $("btnGrid").addEventListener("click", function () {
+    call("EmemtyStudio.construction('grid'," + q($("brandName").value) + ")");
+  });
+  $("btnGeometric").addEventListener("click", function () {
+    call("EmemtyStudio.construction('geometric'," + q($("brandName").value) + ")");
+  });
+  $("btnKeyline").addEventListener("click", function () {
+    call("EmemtyStudio.construction('keyline'," + q($("brandName").value) + ")");
+  });
+
+  function lockup(action) {
+    call("EmemtyStudio.lockup(" + q(action) + "," + q($("ratio").value) + ")");
+  }
+  $("btnHBalance").addEventListener("click", function () { lockup("hBalance"); });
+  $("btnVBalance").addEventListener("click", function () { lockup("vBalance"); });
+  $("btnTextPlus").addEventListener("click", function () { lockup("textPlus"); });
+  $("btnTextMinus").addEventListener("click", function () { lockup("textMinus"); });
+  $("btnGapPlus").addEventListener("click", function () { lockup("gapPlus"); });
+  $("btnGapMinus").addEventListener("click", function () { lockup("gapMinus"); });
+
+  function appIcon(shape) {
+    var icon = $("useIconColour").checked ? $("iconColour").value : "";
+    var pad = parseFloat($("iconPadding").value);
+    if (isNaN(pad)) pad = 16;
+    pad = Math.max(0, Math.min(40, pad));
+    call("EmemtyStudio.appIcon(" + q(shape) + "," + q($("bgColour").value) + "," +
+         q(icon) + "," + pad + ")");
+  }
+  $("btnAppCircle").addEventListener("click", function () { appIcon("circle"); });
+  $("btnAppSquare").addEventListener("click", function () { appIcon("square"); });
+
+  $("btnScale").addEventListener("click", function () {
+    call("EmemtyStudio.scaleTest()");
+  });
+
+  $("gridStyle").addEventListener("change", function () {
+    var logoStyles = ["golden","editorial","isometric","hex","radial"];
+    if (logoStyles.indexOf($("gridStyle").value) >= 0)
+      $("gridFit").checked = false; // logo grid: size from selected logo
+  });
+  $("btnGridMaker").addEventListener("click", function () {
+    call("EmemtyStudio.gridMaker(" + q($("gridStyle").value) + "," +
+         (parseInt($("gridCount").value, 10) || 8) + "," +
+         (parseFloat($("gridGap").value) || 0) + "," +
+         ($("gridSubline").checked ? "true" : "false") + "," +
+         ($("gridFit").checked ? "true" : "false") + "," +
+         q($("gridOutput").value) + "," + q($("gridColour").value) + ")");
+  });
+
+  $("btnAutoKern").addEventListener("click", function () {
+    call("EmemtyStudio.autoKern('auto')");
+  });
+  $("btnKernPlus").addEventListener("click", function () {
+    call("EmemtyStudio.autoKern('plus')");
+  });
+  $("btnKernMinus").addEventListener("click", function () {
+    call("EmemtyStudio.autoKern('minus')");
+  });
+
+  var roundness = 1;
+  function cornerSync() {
+    $("roundnessVal").textContent = Math.round(roundness * 100) + "%";
+    call("EmemtyStudio.cornerSync(" + roundness + ")");
+  }
+  $("btnCornerSync").addEventListener("click", function () {
+    roundness = 1; cornerSync();
+  });
+  $("btnRoundPlus").addEventListener("click", function () {
+    roundness = Math.min(3, Math.round(roundness * 1.25 * 100) / 100);
+    cornerSync();
+  });
+  $("btnRoundMinus").addEventListener("click", function () {
+    roundness = Math.max(0.25, Math.round(roundness / 1.25 * 100) / 100);
+    cornerSync();
+  });
+
+  var intensity = 1;
+  function pencilSketch() {
+    $("intensityVal").textContent = Math.round(intensity * 100) + "%";
+    call("EmemtyStudio.pencilSketch(" + q($("pencilColour").value) + "," +
+         q($("pencilCustom").value) + "," + intensity + ")");
+  }
+  $("btnPencil").addEventListener("click", function () {
+    intensity = 1; pencilSketch();
+  });
+  $("btnIntensityPlus").addEventListener("click", function () {
+    intensity = Math.min(2, Math.round(intensity * 1.25 * 100) / 100);
+    pencilSketch();
+  });
+  $("btnIntensityMinus").addEventListener("click", function () {
+    intensity = Math.max(0.4, Math.round(intensity / 1.25 * 100) / 100);
+    pencilSketch();
+  });
+
+  /* ---- Font Sync + Match panel state ---- */
+  var fontState = { fonts: [], ranked: [], tab: "match",
+                    selected: "", favourites: {} };
+  try {
+    var savedFav = window.localStorage.getItem("ememtyFontFavourites");
+    if (savedFav) fontState.favourites = JSON.parse(savedFav) || {};
+  } catch (e) {}
+  function saveFavourites() {
+    try {
+      window.localStorage.setItem("ememtyFontFavourites",
+                                  JSON.stringify(fontState.favourites));
+    } catch (e) {}
+  }
+  function callJson(script, onOk) {
+    setStatus("Working...", false);
+    if (window.__adobe_cep__ && window.__adobe_cep__.evalScript) {
+      window.__adobe_cep__.evalScript(script, function (result) {
+        try {
+          var r = JSON.parse(result);
+          if (r.ok) { setStatus(r.message || "Done.", false); onOk(r); }
+          else setStatus(r.error || "Something went wrong.", true);
+        } catch (e) {
+          setStatus(result || "Done.", false);
+        }
+      });
+    } else {
+      setStatus("Open this panel inside Illustrator: Window > Extensions > Ememty Studio.", true);
+    }
+  }
+  function fontRow(f) {
+    var row = document.createElement("div");
+    row.className = "fontrow" +
+      (fontState.selected === f.name ? " selected" : "");
+    var main = document.createElement("div");
+    main.className = "fontmain";
+    var title = document.createElement("div");
+    title.className = "fonttitle";
+    title.textContent = f.family + " " + f.style;
+    var sub = document.createElement("div");
+    sub.className = "fontsub";
+    sub.textContent = (f.weightLabel || "") + " " + (f.weight || "") +
+      (f.why ? " - " + f.why : "") +
+      (typeof f.score === "number" ? " - score " + f.score : "");
+    main.appendChild(title);
+    main.appendChild(sub);
+    var star = document.createElement("button");
+    star.className = "fontstar" +
+      (fontState.favourites[f.name] ? " on" : "");
+    star.textContent = fontState.favourites[f.name] ? "\u2605" : "\u2606";
+    star.title = "Favourite";
+    star.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      if (fontState.favourites[f.name]) delete fontState.favourites[f.name];
+      else fontState.favourites[f.name] = true;
+      saveFavourites();
+      renderFonts();
+    });
+    row.appendChild(main);
+    row.appendChild(star);
+    row.addEventListener("click", function () {
+      fontState.selected = f.name;
+      renderFonts();
+    });
+    row.addEventListener("dblclick", function () {
+      fontState.selected = f.name;
+      applySelectedFont();
+    });
+    return row;
+  }
+  function renderFonts() {
+    var list = $("fontList");
+    list.innerHTML = "";
+    var tabs = { match: $("tabMatch"), all: $("tabAll"),
+                 fav: $("tabFav") };
+    for (var k in tabs)
+      tabs[k].className = "tab" + (fontState.tab === k ? " active" : "");
+    var query = $("fontSearch").value.toLowerCase();
+    var source = [];
+    if (fontState.tab === "match") source = fontState.ranked;
+    else if (fontState.tab === "all") {
+      source = fontState.fonts.map(function (f) {
+        return { name: f.name, family: f.family, style: f.style };
+      }).sort(function (a, b) {
+        var ka = (a.family + " " + a.style).toLowerCase();
+        var kb = (b.family + " " + b.style).toLowerCase();
+        return ka < kb ? -1 : (ka > kb ? 1 : 0);
+      });
+    } else {
+      var seen = {};
+      fontState.ranked.concat(fontState.fonts).forEach(function (f) {
+        if (fontState.favourites[f.name] && !seen[f.name]) {
+          seen[f.name] = true;
+          source.push(f);
+        }
+      });
+    }
+    var shown = 0, matched = 0, cap = 200;
+    for (var i = 0; i < source.length; i++) {
+      var f = source[i];
+      var hay = (f.family + " " + f.style + " " + f.name).toLowerCase();
+      if (query && hay.indexOf(query) < 0) continue;
+      matched++;
+      if (shown < cap) { list.appendChild(fontRow(f)); shown++; }
+    }
+    if (!matched) {
+      var empty = document.createElement("div");
+      empty.className = "fontempty";
+      empty.textContent = fontState.tab === "match" ?
+        "Match list khali. Icon + live text select kore Measure Icon click koro." :
+        (fontState.tab === "fav" ?
+          "Favourite khali. Font row er star click kore favourite koro." :
+          "Kono font mile nai. Fonts click kore list load koro, ba search change koro.");
+      list.appendChild(empty);
+    } else if (matched > shown) {
+      var more = document.createElement("div");
+      more.className = "fontempty";
+      more.textContent = matched + " font mileche, prothom " + shown +
+        " dekhano hocche. Search diye narrow koro.";
+      list.appendChild(more);
+    }
+  }
+  function applySelectedFont() {
+    if (!fontState.selected) {
+      setStatus("List theke ekta font click kore select koro, tarpor Apply.", true);
+      return;
+    }
+    call("EmemtyStudio.applyFont(" + q(fontState.selected) + ")");
+  }
+  $("btnFontMeasure").addEventListener("click", function () {
+    callJson("EmemtyStudio.measureIcon()", function (r) {
+      fontState.ranked = r.ranked || [];
+      fontState.tab = "match";
+      if (fontState.ranked.length)
+        fontState.selected = fontState.ranked[0].name;
+      renderFonts();
+    });
+  });
+  $("btnFontSync").addEventListener("click", function () {
+    call("EmemtyStudio.syncFont()");
+  });
+  $("btnFontList").addEventListener("click", function () {
+    callJson("EmemtyStudio.getFonts()", function (r) {
+      fontState.fonts = r.fonts || [];
+      if (fontState.tab === "match" && !fontState.ranked.length)
+        fontState.tab = "all";
+      renderFonts();
+    });
+  });
+  $("btnFontApply").addEventListener("click", applySelectedFont);
+  $("btnFontReset").addEventListener("click", function () {
+    call("EmemtyStudio.resetFont()");
+  });
+  $("btnWeightPlus").addEventListener("click", function () {
+    call("EmemtyStudio.weightStep(1)");
+  });
+  $("btnWeightMinus").addEventListener("click", function () {
+    call("EmemtyStudio.weightStep(-1)");
+  });
+  $("tabMatch").addEventListener("click", function () {
+    fontState.tab = "match"; renderFonts();
+  });
+  $("tabAll").addEventListener("click", function () {
+    fontState.tab = "all"; renderFonts();
+  });
+  $("tabFav").addEventListener("click", function () {
+    fontState.tab = "fav"; renderFonts();
+  });
+  $("fontSearch").addEventListener("input", renderFonts);
+  renderFonts();
+
+  $("bentoMode").addEventListener("change", function () {
+    $("bentoBg").value = $("bentoMode").value === "light" ?
+      "#f4f2ec" : "#111111";
+  });
+  $("btnBento").addEventListener("click", function () {
+    var brand = $("bentoBrand").value || $("brandName").value;
+    call("EmemtyStudio.bentoGrid(" + q($("bentoPreset").value) + "," +
+         q($("bentoRatio").value) + "," + q($("bentoMode").value) + "," +
+         q($("bentoPrimary").value) + "," +
+         q($("bentoSecondary").value) + "," + q($("bentoBg").value) +
+         "," + q(brand) + ")");
+  });
+
+  $("btnMockupBoard").addEventListener("click", function () {
+    call("EmemtyStudio.mockupBoard(" +
+         (parseInt($("mockCols").value, 10) || 0) + "," +
+         q($("mockRatio").value) + "," + q($("mockBg").value) + "," +
+         q($("mockTitle").value || "MOCKUPS") + ")");
+  });
+
+  $("btnExportPack").addEventListener("click", function () {
+    var fmts=[], cols=[];
+    if($("expPng").checked)fmts.push("png"); if($("expSvg").checked)fmts.push("svg");
+    if($("expPdf").checked)fmts.push("pdf"); if($("expEps").checked)fmts.push("eps");
+    if($("expOriginal").checked)cols.push("original"); if($("expBlack").checked)cols.push("black");
+    if($("expWhite").checked)cols.push("white");
+    call("EmemtyStudio.logoExportPack(" + q($("expBrand").value || $("brandName").value || "Logo") + "," + q(fmts.join(",")) + "," + q(cols.join(",")) + ")");
+  });
+
+  var lookButtons = document.querySelectorAll("[data-look]");
+  for (var i = 0; i < lookButtons.length; i++) {
+    lookButtons[i].addEventListener("click", function () {
+      call("EmemtyStudio.studioLook(" + q(this.getAttribute("data-look")) + "," +
+           q($("brandName").value) + ")");
+    });
+  }
+  /* ---- 4. Update check (placeholder, no fake network) ---- */
+  document.getElementById("versionLabel").textContent = "v" + EMEMTY_VERSION;
+  $("btnCheckUpdate").addEventListener("click", function () {
+    if (!EMEMTY_UPDATE_URL) {
+      setStatus("Tumi v" + EMEMTY_VERSION + " use korteso. Update check ekhono on na, server ready hole on hobe. Notun zip pele installer abar chalalei update hobe.", false);
+      return;
+    }
+    setStatus("Checking for update...", false);
+    fetch(EMEMTY_UPDATE_URL).then(function (r) { return r.json(); }).then(function (d) {
+      var lv=d&&d.logo; if (lv && lv !== EMEMTY_VERSION) setStatus("Notun version v" + lv + " ase.", false);
+      else setStatus("Tumi latest version v" + EMEMTY_VERSION + " use korteso.", false);
+    }).catch(function () { setStatus("Update check hoilo na, internet check koro.", true); });
+  });
+})();
+</script>
+
+<script>
+/* Ememty anonymous active-user ping + update check (no personal data) */
+(function(){
+  var EXT="logo", VER="2.7.10", BASE="https://ememty-active-users.arafathussen637.workers.dev";
+  try{
+    var uid=null;
+    try{ uid=localStorage.getItem("ememty_uid"); }catch(e){}
+    if(!uid){ uid="u-"+Math.random().toString(36).slice(2)+Date.now().toString(36);
+      try{ localStorage.setItem("ememty_uid",uid); }catch(e){} }
+    fetch(BASE+"/ping",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({id:uid,ext:EXT,version:VER,action:"open"})})
+      .then(function(r){return r.json();}).then(function(d){
+        if(d&&d.blocked){
+          var o=document.createElement("div");
+          o.textContent="Access blocked by Ememty Studio";
+          o.style.cssText="position:fixed;inset:0;z-index:99999;background:#111;color:#CCFD0E;display:flex;align-items:center;justify-content:center;text-align:center;font:700 16px sans-serif;padding:24px;box-sizing:border-box";
+          document.body.appendChild(o);
+        }
+      }).catch(function(){});
+    fetch(BASE+"/version").then(function(r){return r.json();}).then(function(d){
+      var latest=d&&d[EXT]; if(!latest) return;
+      var a=String(latest).split("."), b=VER.split("."), newer=false;
+      for(var i=0;i<3;i++){ var x=parseInt(a[i]||0,10), y=parseInt(b[i]||0,10);
+        if(x>y){newer=true;break;} if(x<y) break; }
+      if(newer){
+        var n=document.createElement("div");
+        n.textContent="Update available: v"+latest+" (you have v"+VER+")";
+        n.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#CCFD0E;color:#111;font:600 11px sans-serif;padding:8px 10px;border-radius:8px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.35)";
+        document.body.appendChild(n);
+      }
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
